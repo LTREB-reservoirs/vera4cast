@@ -307,9 +307,8 @@ combined_targets_deduped <- combined_targets |>
   mutate(observation = ifelse(is.nan(observation), NA, observation)) |>
   select(project_id, site_id, datetime, duration, z, z_ref, variable, observation)
 
-## duration is left out of the check so rows that only differ by duration are caught
 combined_dup_check <- combined_targets_deduped |>
-  dplyr::count(datetime, site_id, variable, z, z_ref) |>
+  dplyr::count(datetime, duration, site_id, variable, z, z_ref) |>
   dplyr::filter(n > 1)
 
 if (nrow(combined_dup_check) != 0){
