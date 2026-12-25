@@ -245,7 +245,7 @@ background-size: cover;
 <section id="sec-noaa-downloads" class="level2">
 <h2 class="anchored" data-anchor-id="sec-noaa-downloads">Accessing NOAA Global Ensemble Forecasting System weather forecasts</h2>
 <p>Your forecast model may require weather as a driving variable. We provide functions in the <code>vera4castHelpers</code> package that access NOAA weather forecasts that have already been downloaded and standardized for the reservoirs. To install the <code>vera4castHelpers</code> use</p>
-<div class="cell">
+<div class="cell" data-original.code="remotes::install_github(&quot;ltreb-reservoirs/vera4castHelpers&quot;)">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"ltreb-reservoirs/vera4castHelpers"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Using the package, 31 ensemble member forecasts are provided at 1 hr time resolution</p>
@@ -267,7 +267,7 @@ background-size: cover;
 <li>northward_wind (m/s)<br>
 </li>
 </ul>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;weather <- vera4castHelpers::noaa_stage2(start_date = &quot;2022-04-01&quot;)&quot;,&quot;df_future <- weather |> &quot;,&quot;  dplyr::filter(site_id == &quot;fcre&quot;) |>&quot;,&quot;  dplyr::collect()&quot;]">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>weather <span class="ot">&lt;-</span> vera4castHelpers<span class="sc">::</span><span class="fu">noaa_stage2</span>(<span class="at">start_date =</span> <span class="st">"2022-04-01"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df_future <span class="ot">&lt;-</span> weather <span class="sc">|&gt;</span> </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(site_id <span class="sc">==</span> <span class="st">"fcre"</span>) <span class="sc">|&gt;</span></span>
@@ -304,7 +304,7 @@ background-size: cover;
 <li>northward_wind (m/s)<br>
 </li>
 </ul>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;weather_stage3 <- vera4castHelpers::noaa_stage3()&quot;,&quot;df_historical <- weather_stage3 |> &quot;,&quot;  dplyr::filter(site_id == &quot;fcre&quot;) |>&quot;,&quot;  dplyr::collect()&quot;]">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>weather_stage3 <span class="ot">&lt;-</span> vera4castHelpers<span class="sc">::</span><span class="fu">noaa_stage3</span>()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df_historical <span class="ot">&lt;-</span> weather_stage3 <span class="sc">|&gt;</span> </span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(site_id <span class="sc">==</span> <span class="st">"fcre"</span>) <span class="sc">|&gt;</span></span>

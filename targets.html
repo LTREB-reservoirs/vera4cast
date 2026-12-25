@@ -227,13 +227,13 @@ background-size: cover;
 <section id="targets-overview" class="level2">
 <h2 class="anchored" data-anchor-id="targets-overview">Targets Overview</h2>
 <p>Daily time-step variables measured within the reservoirs:</p>
-<div class="cell">
+<div class="cell" data-original.code="url <- &quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-insitu-targets.csv.gz&quot;">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-insitu-targets.csv.gz"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="url_inflow <- &quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-inflow-targets.csv.gz&quot;">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>url_inflow <span class="ot">&lt;-</span> <span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-inflow-targets.csv.gz"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(tidyverse)&quot;,&quot;targets <- read_csv(url, show_col_types = FALSE)&quot;,&quot;inflow_targets <- read_csv(url_inflow, show_col_types = FALSE)&quot;,&quot;&quot;,&quot;targets <- dplyr::bind_rows(targets, inflow_targets)&quot;]">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>targets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>inflow_targets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url_inflow, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
@@ -242,7 +242,7 @@ background-size: cover;
 </div>
 <section id="description-of-target-file-columns" class="level3">
 <h3 class="anchored" data-anchor-id="description-of-target-file-columns">Description of Target File Columns</h3>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;## CREATE table for column descriptions - matched to order of target columns&quot;,&quot;target_descriptions <- c('unique project identifier',&quot;,&quot;                         'unique site identifier',&quot;,&quot;                         'datetime of the observed value (ISO 8601)',&quot;,&quot;                         'temporal duration of target (hourly = PT1H, daily = P1D, etc.); follows ISO 8601 duration convention',&quot;,&quot;                         'depth (meters) in water column of observation',&quot;,&quot;                         'observation variable',&quot;,&quot;                         'observed value for variable')&quot;,&quot;&quot;,&quot;target_table <- data.frame(&quot;,&quot;  Column_Name = colnames(targets),&quot;,&quot;  Data_Type = array(unlist(sapply(targets,class))[-4]), # two datetime objects returned (remove second object)&quot;,&quot;  Description = target_descriptions&quot;,&quot;)&quot;,&quot;&quot;,&quot;target_table |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -301,10 +301,10 @@ background-size: cover;
 </section>
 <section id="sites" class="level2">
 <h2 class="anchored" data-anchor-id="sites">Sites</h2>
-<div class="cell">
+<div class="cell" data-original.code="site_list <- read_csv(&quot;https://raw.githubusercontent.com/LTREB-reservoirs/vera4cast/main/vera4cast_field_site_metadata.csv&quot;, show_col_types = FALSE)">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>site_list <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/LTREB-reservoirs/vera4cast/main/vera4cast_field_site_metadata.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="site_list |> knitr::kable()">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -358,7 +358,7 @@ background-size: cover;
 <h3 class="anchored" data-anchor-id="target-variable-list">Target variable list</h3>
 <section id="physical-variables" class="level4">
 <h4 class="anchored" data-anchor-id="physical-variables">Physical variables</h4>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;physical&quot; &amp; priority) |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -393,7 +393,7 @@ background-size: cover;
 </table>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;physical&quot; &amp; priority, &quot;,&quot;         site_id != 'tubr') |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  filter(depth_m %in% c(1.5, 1.6) | is.na(depth_m)) |> &quot;,&quot;  ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -401,7 +401,7 @@ background-size: cover;
 </section>
 <section id="chemical-variables" class="level4">
 <h4 class="anchored" data-anchor-id="chemical-variables">Chemical variables</h4>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;chemical&quot; &amp; priority, variable != 'CO2_umolL_sample') |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -446,12 +446,12 @@ background-size: cover;
 </table>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;chem_targets <- targets|> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(variable %in% c(&quot;fDOM_QSU_mean&quot;, &quot;DO_mgL_mean&quot;), &quot;,&quot;         site_id != 'tubr') |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  filter(depth_m %in% c(1.5, 1.6) | is.na(depth_m)) &quot;,&quot;&quot;,&quot;&quot;,&quot;chem_targets |> ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;ghg_ch4 |> ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -459,7 +459,7 @@ background-size: cover;
 </section>
 <section id="biological-variables" class="level4">
 <h4 class="anchored" data-anchor-id="biological-variables">Biological variables</h4>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;biological&quot;&amp; priority) |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -489,7 +489,7 @@ background-size: cover;
 </table>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;biological&quot; &amp; priority) |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  filter(depth_m %in% c(1.5, 1.6) | is.na(depth_m)) |> &quot;,&quot;  ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -503,11 +503,11 @@ background-size: cover;
 <section id="stream-inflow-to-falling-creek-reservoir" class="level3">
 <h3 class="anchored" data-anchor-id="stream-inflow-to-falling-creek-reservoir">Stream inflow to Falling Creek Reservoir</h3>
 <p>Daily time-step variables measured in the monitored stream (Tunnel Branch; site_id = tubr)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;url2 <- &quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-inflow-targets.csv.gz&quot;&quot;,&quot;inflow_targets <- read_csv(url2, show_col_types = FALSE)&quot;]">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>url2 <span class="ot">&lt;-</span> <span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-inflow-targets.csv.gz"</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>inflow_targets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url2, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;inflow_targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;physical&quot; &amp; priority) |> &quot;,&quot;  mutate(Description = ifelse(variable == 'Temp_C_mean', 'daily mean water temperature in degrees C', Description)) |> &quot;,&quot;  select(-class, -priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -537,13 +537,13 @@ background-size: cover;
 </table>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;inflow_targets |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(class == &quot;physical&quot; &amp; priority) |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  filter(depth_m %in% c(1.5, 1.6) | is.na(depth_m)) |> &quot;,&quot;  ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 <p>Other variables measured in at the stream inflow:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;inflow_targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(!priority) |> &quot;,&quot;  mutate(Description = ifelse(variable == 'Temp_C_mean', 'daily mean water temperature in degrees C', Description)) |> &quot;,&quot;  select(-class, -priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -622,12 +622,12 @@ background-size: cover;
 <section id="falling-creek-reservoir-meteorology" class="level3">
 <h3 class="anchored" data-anchor-id="falling-creek-reservoir-meteorology">Falling Creek Reservoir meteorology</h3>
 <p>Daily time-step variables measured at the meteorological station (located on the dam at Falling Creek Reservoir)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;url3 <- &quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-met-targets.csv.gz&quot;&quot;,&quot;met_targets <- read_csv(url3, show_col_types = FALSE)&quot;,&quot;#glimpse(met_targets)&quot;]">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>url3 <span class="ot">&lt;-</span> <span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-met-targets.csv.gz"</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>met_targets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url3, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#glimpse(met_targets)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;met_targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  select(-class, -priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>
@@ -697,19 +697,19 @@ background-size: cover;
 </table>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;met_targets |>&quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |>&quot;,&quot;  filter(variable == 'AirTemp_C_mean') |> &quot;,&quot;  #select(-class,-priority) |> &quot;,&quot;  ggplot(aes(x = datetime, y = observation)) +&quot;,&quot;  geom_point() +&quot;,&quot;  facet_grid(variable~site_id, scales = &quot;free_y&quot;) +&quot;,&quot;  theme_bw()&quot;]">
 <div class="cell-output-display">
 <p><img src="targets_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 <p>Hourly time-step variables measured at the meteorology station (located on the dam at Falling Creek Reservoir)</p>
-<div class="cell">
+<div class="cell" data-original.code="url3 <- &quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=PT1H/hourly-met-targets.csv.gz&quot;">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>url3 <span class="ot">&lt;-</span> <span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=PT1H/hourly-met-targets.csv.gz"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="other-variables-measured-in-the-reservoirs" class="level3">
 <h3 class="anchored" data-anchor-id="other-variables-measured-in-the-reservoirs">Other variables measured in the reservoirs</h3>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;targets |> &quot;,&quot;  distinct(variable, duration) |> &quot;,&quot;  left_join(target_metadata, by = c(&quot;variable&quot;,&quot;duration&quot;)) |> &quot;,&quot;  filter(!priority) |> &quot;,&quot;  select(-class,-priority) |> &quot;,&quot;  knitr::kable()&quot;]">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
 <colgroup>

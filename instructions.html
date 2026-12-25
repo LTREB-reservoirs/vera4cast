@@ -323,7 +323,7 @@ background-size: cover;
 <section id="example-forecasts" class="level3" data-number="5.1">
 <h3 data-number="5.1" class="anchored" data-anchor-id="example-forecasts"><span class="header-section-number">5.1</span> Example forecasts</h3>
 <p>Here is an example of a forecast that has a normal distribution:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df <- readr::read_csv(&quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/forecasts/raw/T20231001231345_daily-2023-10-01-climatology.csv.gz&quot;, show_col_types = FALSE) |>&quot;,&quot;dplyr::mutate(datetime = lubridate::as_datetime(datetime),&quot;,&quot;       reference_datetime = lubridate::as_datetime(reference_datetime))&quot;,&quot;dplyr::glimpse(df)&quot;]">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/forecasts/raw/T20231001231345_daily-2023-10-01-climatology.csv.gz"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">datetime =</span> lubridate<span class="sc">::</span><span class="fu">as_datetime</span>(datetime),</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">reference_datetime =</span> lubridate<span class="sc">::</span><span class="fu">as_datetime</span>(reference_datetime))</span>
@@ -345,7 +345,7 @@ $ duration           &lt;chr&gt; "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D"
 </div>
 </div>
 <p>For an ensemble (or sample) forecast, the <code>family</code> column uses the word <code>ensemble</code> to designate that it is an ensemble forecast and the parameter column is the ensemble member number (<code>1</code>, <code>2</code>, <code>3</code> …)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df <- readr::read_csv(&quot;https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/forecasts/raw/T20231001231348_daily-2023-10-01-persistenceRW.csv.gz&quot;, show_col_types = FALSE)&quot;,&quot;dplyr::glimpse(df)&quot;]">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/forecasts/raw/T20231001231348_daily-2023-10-01-persistenceRW.csv.gz"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">glimpse</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -371,16 +371,16 @@ $ duration           &lt;chr&gt; "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D"
 <p>Individual forecast files can be uploaded any time.</p>
 <p>Teams will submit their forecast csv output files through an R function.</p>
 <p>The function is available using the following code:</p>
-<div class="cell">
+<div class="cell" data-original.code="remotes::install_github(&quot;LTREB-reservoirs/vera4castHelpers&quot;)">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"LTREB-reservoirs/vera4castHelpers"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The submit function is:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(vera4castHelpers)&quot;,&quot;submit(forecast_file = &quot;your_file.csv&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vera4castHelpers)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">submit</span>(<span class="at">forecast_file =</span> <span class="st">"your_file.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>If you will be submitting multiple forecasts using the same model_id, use the following code:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;vera4castHelpers::submit(forecast_file = &quot;your_file.csv&quot;,&quot;,&quot;                         first_submission = FALSE)&quot;]">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vera4castHelpers<span class="sc">::</span><span class="fu">submit</span>(<span class="at">forecast_file =</span> <span class="st">"your_file.csv"</span>,</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">first_submission =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
