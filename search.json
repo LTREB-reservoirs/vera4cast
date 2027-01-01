@@ -39,7 +39,7 @@
     "href": "performance_variables.html#sec-performance",
     "title": "All VERA Variables",
     "section": "Most recent baseline forecasts for all variables",
-    "text": "Most recent baseline forecasts for all variables\nForecasts submitted on 2026-12-30"
+    "text": "Most recent baseline forecasts for all variables\nForecasts submitted on 2026-12-31"
   },
   {
     "objectID": "performance_variables.html#surface-depth-model-forecasts",
@@ -91,25 +91,25 @@
     "text": "Chemical Variables\n\nfDOMDissolved methaneTotal NTotal PNH4NO3NO2SRPDOCDissolved CO2\n\n\n\n\n[1] \"No forecasts are available for this period\"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[1] \"No forecasts are available for this period\""
   },
   {
-    "objectID": "catalog.html",
-    "href": "catalog.html",
-    "title": "Forecast catalog",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "VERA Forecasting Challenge",
     "section": "",
-    "text": "The catalog of submitted forecasts, evaluations of the forecasts (“scores”), and summarized forecasts are available through the SpatioTemporal Asset Catalogs browser (below). The catalog also contains information and access to the metadata for the forecast sites, the NOAA weather forecasts at the forecast sites, and the targets (observational data) collected at the forecast sites. The full-page version can be found here"
+    "text": "Welcome to the Virginia Ecoforecast Reservoir Analysis (VERA) Forecasting Challenge, hosted by the Virginia Tech Center for Ecosystem Forecasting (CEF) as part of the Virginia Reservoirs LTREB program.\nWe invite you to submit forecasts! Your forecasts will automatically be scored and cataloged using our cyberinfrastructure."
   },
   {
-    "objectID": "catalog.html#what-types-of-models-are-submitting-forecasts",
-    "href": "catalog.html#what-types-of-models-are-submitting-forecasts",
-    "title": "Forecast catalog",
-    "section": "What types of models are submitting forecasts?",
-    "text": "What types of models are submitting forecasts?"
+    "objectID": "index.html#why-a-forecasting-challenge",
+    "href": "index.html#why-a-forecasting-challenge",
+    "title": "VERA Forecasting Challenge",
+    "section": "Why a forecasting challenge?",
+    "text": "Why a forecasting challenge?\nWe are using forecasts to compare the predictability of different physical, chemical, and biological variables across varying environmental conditions to identify the fundamental predictability of freshwater ecosystems.\nThe VERA forecasting challenge is one component of the Virginia Reservoirs LTREB project, which is monitoring two connected drinking water supply reservoirs with contrasting dissolved oxygen conditions to broadly advance our understanding of freshwater ecosystem processes.\n \n\n\n\n\n\n\n\n\n\nTotal forecasts submitted to the VERA Challenge\n24950\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMost recent data for model training\n2026-12-31\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNumber of years of data for model training\n13.83\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNumber of variables being forecasted\n51"
   },
   {
-    "objectID": "catalog.html#sec-spatiotemporal-asset-catalog",
-    "href": "catalog.html#sec-spatiotemporal-asset-catalog",
-    "title": "Forecast catalog",
-    "section": "Catalog of forecast submissions and evaluations",
-    "text": "Catalog of forecast submissions and evaluations"
+    "objectID": "index.html#what-sites-are-being-forecasted",
+    "href": "index.html#what-sites-are-being-forecasted",
+    "title": "VERA Forecasting Challenge",
+    "section": "What sites are being forecasted?",
+    "text": "What sites are being forecasted?\n\n\n\n\n\n\n  This material is based upon work supported by the National Science Foundation under Grant DEB-2327030. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.   Page last updated on 2027-01-01"
   },
   {
     "objectID": "instructions.html",
@@ -214,7 +214,7 @@
     "href": "performance.html#sec-performance",
     "title": "Forecast performance",
     "section": "Most recent forecasts for focal variables",
-    "text": "Most recent forecasts for focal variables\nForecasts submitted on 2026-12-30\n\nChlorophyll-aChlorophyll-a bloom probabilityWater temperatureDissolved oxygenAir temperaturefDOMSecchi depthDissolved methaneMethane FluxCO2 FluxInflow discharge\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClick here to view the baseline forecasts with uncertainty for the complete list of variables"
+    "text": "Most recent forecasts for focal variables\nForecasts submitted on 2026-12-31\n\nChlorophyll-aChlorophyll-a bloom probabilityWater temperatureDissolved oxygenAir temperaturefDOMSecchi depthDissolved methaneMethane FluxCO2 FluxInflow discharge\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClick here to view the baseline forecasts with uncertainty for the complete list of variables"
   },
   {
     "objectID": "performance.html#forecast-analysis",
@@ -228,27 +228,27 @@
     "href": "performance.html#aggregated-scores",
     "title": "Forecast performance",
     "section": "Aggregated scores",
-    "text": "Aggregated scores\nAverage skill scores of each model are shown for each target variable, aggregated across model (top), time of year (middle), and forecast horizon (bottom). The evaluation metrics is the Continuous Ranked Probability Score (CRPS). Lower CRPS values correspond a better performing model. CRPS is similar in concept to Mean Absolute Error (|mean(forecast) - observation|), except that it evaulates the full forecast distribution rather than the mean of the forecast. CRPS is in native units for the variable\n\nScores are shown by reference date and forecast horizon (in days).\n\nScores are averaged across all submissions of the model with a given horizon or a given reference_datetime using submissions made since 2026-12-01.\n\n\nChlorophyll-aChlorophyll-a bloom probabilityWater temperatureDissolved oxygenSecchi depthAir temperaturefDOMDissolved MethaneMethane FluxCO2 FluxInflow Discharge"
+    "text": "Aggregated scores\nAverage skill scores of each model are shown for each target variable, aggregated across model (top), time of year (middle), and forecast horizon (bottom). The evaluation metrics is the Continuous Ranked Probability Score (CRPS). Lower CRPS values correspond a better performing model. CRPS is similar in concept to Mean Absolute Error (|mean(forecast) - observation|), except that it evaulates the full forecast distribution rather than the mean of the forecast. CRPS is in native units for the variable\n\nScores are shown by reference date and forecast horizon (in days).\n\nScores are averaged across all submissions of the model with a given horizon or a given reference_datetime using submissions made since 2026-12-02.\n\n\nChlorophyll-aChlorophyll-a bloom probabilityWater temperatureDissolved oxygenSecchi depthAir temperaturefDOMDissolved MethaneMethane FluxCO2 FluxInflow Discharge"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "VERA Forecasting Challenge",
+    "objectID": "catalog.html",
+    "href": "catalog.html",
+    "title": "Forecast catalog",
     "section": "",
-    "text": "Welcome to the Virginia Ecoforecast Reservoir Analysis (VERA) Forecasting Challenge, hosted by the Virginia Tech Center for Ecosystem Forecasting (CEF) as part of the Virginia Reservoirs LTREB program.\nWe invite you to submit forecasts! Your forecasts will automatically be scored and cataloged using our cyberinfrastructure."
+    "text": "The catalog of submitted forecasts, evaluations of the forecasts (“scores”), and summarized forecasts are available through the SpatioTemporal Asset Catalogs browser (below). The catalog also contains information and access to the metadata for the forecast sites, the NOAA weather forecasts at the forecast sites, and the targets (observational data) collected at the forecast sites. The full-page version can be found here"
   },
   {
-    "objectID": "index.html#why-a-forecasting-challenge",
-    "href": "index.html#why-a-forecasting-challenge",
-    "title": "VERA Forecasting Challenge",
-    "section": "Why a forecasting challenge?",
-    "text": "Why a forecasting challenge?\nWe are using forecasts to compare the predictability of different physical, chemical, and biological variables across varying environmental conditions to identify the fundamental predictability of freshwater ecosystems.\nThe VERA forecasting challenge is one component of the Virginia Reservoirs LTREB project, which is monitoring two connected drinking water supply reservoirs with contrasting dissolved oxygen conditions to broadly advance our understanding of freshwater ecosystem processes.\n \n\n\n\n\n\n\n\n\n\nTotal forecasts submitted to the VERA Challenge\n24917\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMost recent data for model training\n2026-12-30\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNumber of years of data for model training\n13.82\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNumber of variables being forecasted\n51"
+    "objectID": "catalog.html#what-types-of-models-are-submitting-forecasts",
+    "href": "catalog.html#what-types-of-models-are-submitting-forecasts",
+    "title": "Forecast catalog",
+    "section": "What types of models are submitting forecasts?",
+    "text": "What types of models are submitting forecasts?"
   },
   {
-    "objectID": "index.html#what-sites-are-being-forecasted",
-    "href": "index.html#what-sites-are-being-forecasted",
-    "title": "VERA Forecasting Challenge",
-    "section": "What sites are being forecasted?",
-    "text": "What sites are being forecasted?\n\n\n\n\n\n\n  This material is based upon work supported by the National Science Foundation under Grant DEB-2327030. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.   Page last updated on 2026-12-31"
+    "objectID": "catalog.html#sec-spatiotemporal-asset-catalog",
+    "href": "catalog.html#sec-spatiotemporal-asset-catalog",
+    "title": "Forecast catalog",
+    "section": "Catalog of forecast submissions and evaluations",
+    "text": "Catalog of forecast submissions and evaluations"
   }
 ]
